@@ -53,7 +53,7 @@
 
 ## 📬 Contact
 
-- **Email:** harry.srobot.2011@gmail.com  
+- **Email:** harrison.lee.hsu@gmail.com
 - **MakerWorld:** https://makerworld.com/ko/@HSU_LEE
 
 ---
