@@ -40,17 +40,22 @@
 ---
 ## 🏆 Competitions & Awards
 
-| Year | Competition | Result |
-|:--:|:--|:--|
-| 2025 | IRO Camp AI Soccer (Robot Fusion Festival) | 🥇 1st Place (Daejeon Superintendent Award) |
-| 2024 | International Robot Olympiad World Finals (Greece, Creative) | 🥈 Silver Medal |
-| 2024 | International Robot Olympiad Korea Finals (Creative, Daegu) | 🥈 2nd Place (Chairman Award) |
-| 2024 | IRO National Qualifier (Creative, Daejeon) | 🥇 1st Place (Superintendent Award) |
-| 2024 | IRO Finals Robot Soccer | 🥉 3rd Place |
-| 2024 | K-Robot Competition with Robit | 🎖️ 4th Place |
-| 2023 | IRO Finals Robot Gathering | 🎖️ 4th Place |
----
+| Year | Competition | Category | Award |
+|:--:|:--|:--|:--|
+| 2026 | International Robot Olympiad Korea Finals — Daegu | Autonomous Driving – Senior (자율주행) | 🥈 Silver Medal (은상) |
+| 2026 | International Robot Olympiad Korea Finals — Daegu | Mission-Based Creative – Senior (미션형 창작) | 🎖️ Encouragement Award (장려상) |
+| 2025 | International Robot Olympiad World Finals — Gold Coast, Australia | AI Soccer – Senior | 🥉 Bronze |
+| 2025 | International Robot Olympiad 2024/25 — Busan, Korea | AI Soccer – Senior | 🛠️ Technical Award |
+| 2025 | 14th Robot Fusion Festival — AI Soccer CUP | AI 축구 중등부 | 🏆 대상 · 대전광역시교육감상 |
+| 2024 | International Robot Olympiad World Finals — Greece | Mission Challenge – Junior | 🥈 Silver |
+| 2024 | 26th International Robot Olympiad 2024/25 — Korea Finals | 미션형 창작 | 🥈 은상 · 한국로봇올림피아드위원장상 |
+| 2024 | 26th International Robot Olympiad 2024/25 — Korea Finals | AI 축구 | 🥉 동상 · 한국로봇올림피아드위원장상 |
+| 2024 | 26th International Robot Olympiad 2024/25 — Korea Finals | 로봇 애슬레틱스 | 🎖️ 장려상 · 한국로봇올림피아드위원장상 |
+| 2024 | 13th Robot Fusion Festival — IRO National Qualifier, Daejeon | 미션형 창작 중등부 | 🏆 대상 · 대전광역시교육감상 |
+| 2024 | K-Robot Competition with Robit | — | 🎖️ 장려상 (4th Place) |
+| 2023 | International Robot Olympiad — Korea Finals | 로봇개더링 | 🎖️ 장려상 · 한국로봇올림피아드위원장상 |
 
+---
 ## 📬 Contact
 
 - **Email:** harrison.lee.hsu@gmail.com
