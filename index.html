@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI autonomous driving car project | Harrison Lee</title>
+<meta name="description" content="Harrison Lee의 자율주행 자동차 제작 과정. 차체 설계, 주행 프로그램, 트랙 시험을 사진과 영상으로 정리했습니다.">
+<meta name="theme-color" content="#e7eaea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI autonomous driving car project">
+<meta property="og:description" content="Harrison Lee의 자율주행 자동차 제작 과정">
+<meta property="og:image" content="https://hsu-lee.github.io/HSU-LEE/assets/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gasoek-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/suit-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/main.js"></script>
+<noscript><style>.play, #copy { display: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Harrison Lee</a>
+  <nav aria-label="주요 메뉴">
+    <a href="#story">제작 과정</a>
+    <a href="#learned">배운 점</a>
+    <a href="#about">소개</a>
+  </nav>
+  <a class="btn btn-small" href="mailto:harrison.lee.hsu@gmail.com">메일 보내기</a>
+</header>
+
+<main id="main">
+
+<section class="cover" id="top">
+  <h1 class="cover-title" lang="en"><span>AI autonomous </span><span>driving car </span><span>project</span></h1>
+  <div class="cover-stage"><img src="assets/img/car-cover.webp" width="1730" height="1790" alt="빨간 바닥판 위에 연두색 판을 층층이 쌓고 카메라와 라즈베리 파이를 얹은 자율주행 자동차" fetchpriority="high"></div>
+  <div class="cover-copy">
+    <p class="cover-line">카메라로 차선을 보고 달리는 자율주행 자동차</p>
+    <p class="cover-who">Harrison Lee의 개인 프로젝트</p>
+    <p class="cover-cta">
+      <a class="btn btn-ink" href="#story">제작 과정 보기</a>
+    </p>
+  </div>
+</section>
+
+<section class="intro" id="story" aria-labelledby="intro-h">
+  <h2 id="intro-h">제작 과정</h2>
+  <figure>
+      <div class="player">
+        <video src="assets/video/track-run.mp4" poster="assets/img/track-run.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="차가 검은 트랙 위의 교차로와 횡단보도를 지나며 스스로 달리는 영상. 소리 없음."></video>
+        <button class="play" type="button" aria-label="영상 재생">재생</button>
+      </div>
+    <figcaption>실제 트랙 주행. 출발 버튼을 누른 뒤로는 손대지 않았습니다.</figcaption>
+  </figure>
+  <dl class="facts">
+    <div><dt>목표</dt><dd>국제로봇올림피아드 자율주행 규정에 맞는 차</dd></div>
+    <div><dt>한 일</dt><dd>차체 설계와 조립, 주행 프로그램, 시뮬레이터, AI 학습, 트랙 시험</dd></div>
+    <div><dt>기간</dt><dd>2026년 11월부터 진행 중</dd></div>
+    <div><dt>결과</dt><dd>2026 국제로봇올림피아드 한국 대회 자율주행 시니어 부문 은상</dd></div>
+  </dl>
+</section>
+
+<div class="story">
+  <div class="lane" aria-hidden="true">
+    <svg class="lane-car" viewBox="-30 -42 60 84"><g transform="rotate(90)"><rect x="-38" y="-27" width="24" height="10" rx="3" fill="#33383f"/><rect x="-38" y="17" width="24" height="10" rx="3" fill="#33383f"/><rect x="14" y="-28" width="26" height="11" rx="4" fill="#ea8a35"/><rect x="14" y="17" width="26" height="11" rx="4" fill="#ea8a35"/><rect x="-40" y="-9" width="80" height="18" rx="4" fill="#c33a34"/><rect x="-40" y="-18" width="52" height="36" rx="6" fill="#c5d636"/><rect x="-33" y="-12" width="38" height="24" rx="2" fill="#3b7f57"/><circle cx="32" cy="0" r="6" fill="#22262b"/></g></svg>
+  </div>
+
+  <div class="chapters">
+
+  <article class="chapter split">
+    <div class="prose">
+      <h2><time datetime="2026-11-02">11월 2일</time>차체 만들기</h2>
+      <p>카메라, 컴퓨터, 배터리, 모터를 작은 차 한 대에 모두 실어야 해서 판을 여러 층으로 쌓았습니다. Autodesk Fusion으로 그린 판을 3D 프린터와 레이저 커터로 만들고 레고 부품과 조립했습니다.</p>
+      <p>11월에 손잡이와 앞바퀴에 끼우는 테를 더해 3.2 버전으로 고쳤습니다. 사진 속 차가 3.2 버전입니다.</p>
+    </div>
+      <div class="parts">
+        <img src="assets/img/car.webp" width="1420" height="1512" alt="완성한 자동차 옆모습. 부품마다 이름표가 붙어 있습니다." loading="lazy">
+        <ul>
+          <li class="l" style="--y:26%;--w:7.5cqw"><b>카메라</b></li>
+          <li class="l" style="--y:61%;--w:5cqw"><b>거리 센서</b></li>
+          <li class="l" style="--y:85%;--w:9.5cqw"><b>앞바퀴</b></li>
+          <li class="r" style="--y:34%;--w:6.5cqw"><b>라즈베리 파이 5</b></li>
+          <li class="r" style="--y:51%;--w:14cqw"><b>배터리</b></li>
+          <li class="r" style="--y:70%;--w:12.5cqw"><b>뒷바퀴</b></li>
+        </ul>
+      </div>
+  </article>
+
+  <article class="chapter">
+    <div class="prose">
+      <h2><time datetime="2026-11">11월부터 12월까지</time>차선 읽기</h2>
+      <p>카메라 화면에서 차선만 골라내는 작업입니다. 벽 아래의 검은 띠나 바닥에 비친 조명을 차선으로 잘못 읽는 일이 있었습니다. 그런 장면을 모아 원인을 하나씩 찾아 고쳤습니다.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img class="shot" src="assets/img/see-lane.webp" width="640" height="360" loading="lazy" alt="차의 카메라가 본 방바닥. 왼쪽과 오른쪽에 검은 테이프 차선이 있습니다.">
+        <figcaption>차의 카메라에 보이는 차선</figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="assets/img/see-wall.webp" width="640" height="360" loading="lazy" alt="차의 카메라가 본 벽 앞. 차선은 없고 벽 아래에 검은 띠가 가로로 보입니다.">
+        <figcaption>차선이 아닌데 비슷해 보이는 벽 아래 띠</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="chapter split">
+    <div class="prose">
+      <h2><time datetime="2026-11-04">11월 4일</time>신호등과 사람 앞에서 멈추기</h2>
+      <p>빨간불이면 초록불이 될 때까지, 레고 사람이 있으면 치울 때까지 기다리게 했습니다.</p>
+      <p>12월에는 파란 보관함을 레고 사람으로 잘못 보고 멈추는 문제가 있었습니다. 확인 단계를 하나 더 넣고 보관함이 찍힌 48곳을 다시 검사했습니다. 전에는 20곳을 사람으로 봤는데, 고친 뒤에는 한 곳도 없었습니다.</p>
+    </div>
+    <figure>
+      <img class="shot" src="assets/img/see-figure.webp" width="698" height="338" loading="lazy" alt="차의 카메라가 본 방바닥 코스. 가운데에 파란 레고 사람이 서 있고 왼쪽 위에 파란 부품이 담긴 보관함이 있습니다.">
+      <figcaption>가운데가 레고 사람, 왼쪽 위가 보관함입니다. 화면에 있던 표시는 지웠습니다.</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter split">
+    <div class="prose">
+      <h2><time datetime="2026-11-16">11월 16일부터 30일까지</time>노트북 없이 출발하기</h2>
+      <p>대회에서는 차에 실린 장치만으로 달려야 합니다. 버튼을 누르면 준비를 마치고 출발하도록 만들었습니다.</p>
+      <p>프로그램이 갑자기 꺼지면 차가 계속 달리는 문제도 있어서, 그때 모터를 끄는 안전장치를 넣었습니다.</p>
+    </div>
+    <figure>
+      <div class="player">
+        <video src="assets/video/home-run.mp4" poster="assets/img/home-run.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="방바닥에 검은 테이프로 만든 코스. 손이 버튼을 누르자 잠시 뒤 차가 출발해 모퉁이를 돕니다. 소리 없음."></video>
+        <button class="play" type="button" aria-label="영상 재생">재생</button>
+      </div>
+      <figcaption>방바닥에 테이프로 만든 연습 코스</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter split">
+    <div class="prose">
+      <h2><time datetime="2026-12-10">12월 10일</time>교차로 회전 연습</h2>
+      <p>처음 만든 회전은 출발 위치나 속도가 조금만 달라져도 실패했습니다. 그래서 시뮬레이터에서 AI에게 회전을 학습시켰습니다.</p>
+      <p>학습에 쓰지 않은 조건에서 432번 돌려 보니 408번(94.4%) 성공했습니다. 시뮬레이터에서 나온 결과이며 실제 차의 성공률은 아닙니다.</p>
+    </div>
+    <figure>
+      <div class="player">
+        <video src="assets/video/sim-run.mp4" poster="assets/img/sim-run.webp" width="960" height="490" muted loop playsinline preload="none" aria-label="시뮬레이터에서 가상의 자동차가 굽은 길과 교차로를 달리는 영상. 노란 선은 지나온 길입니다. 소리 없음."></video>
+        <button class="play" type="button" aria-label="영상 재생">재생</button>
+      </div>
+      <figcaption>시뮬레이터 주행. 노란 선이 지나온 길입니다.</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter split" id="problems">
+    <div class="prose">
+      <h2><time datetime="2026-12-14">12월 14일부터 16일까지</time>트랙에서 생긴 문제</h2>
+      <p>실제 트랙에서는 시뮬레이터에 없던 문제가 나왔습니다. 주행을 녹화해 두고 원인을 찾았습니다.</p>
+      <h3>초록불에 출발하지 않음</h3>
+      <p>신호등 옆의 주황색 레고 상자를 빨간불로 잘못 읽어, 초록불을 세 번 놓치고 15초 동안 서 있었습니다. 판단 기준을 고친 뒤 같은 녹화로 확인하니 초록불을 바로 알아봤습니다.</p>
+      <h3>녹화를 끄면 교차로에서 늦게 멈춤</h3>
+      <p>녹화를 끄면 할 일이 줄어 컴퓨터가 스스로 처리 속도를 낮췄고, 그만큼 판단도 늦어졌습니다. 컴퓨터를 최고 속도로 고정했더니 이번에는 전압이 떨어져 컴퓨터가 꺼졌습니다. 이 설정은 되돌리고, 녹화를 켠 채로 달리게 했습니다.</p>
+      <h3>새 차선을 지나쳐 회전함</h3>
+      <p>새 차선에 들어선 뒤에도 회전을 멈추지 않아 차선을 9cm쯤 넘었습니다. 회전을 끝내는 기준을 고치고 지난 녹화로 확인했습니다.</p>
+    </div>
+    <figure>
+      <img class="shot" src="assets/img/track.webp" width="1280" height="720" loading="lazy" alt="검은 바닥에 흰 차선과 횡단보도가 있는 트랙. 차가 교차로를 지나고 있습니다.">
+      <figcaption>시험에 쓴 트랙</figcaption>
+    </figure>
+  </article>
+
+  <article class="chapter" id="learned">
+    <div class="prose">
+      <h2>배운 점</h2>
+      <p>한 곳을 고치면 다른 곳이 나빠질 수 있어서, 지난 주행 녹화로 고치기 전과 후를 비교합니다. 12월 15일에 고친 차선 읽기 가운데 세 가지는 시뮬레이터에서만 확인한 것이어서 다음 날 되돌렸습니다.</p>
+      <p>시뮬레이터에서 성공해도 실제 트랙에서 다시 확인해야 합니다. 짧은 간격으로 이어지는 회전은 아직 고치는 중입니다.</p>
+    </div>
+  </article>
+
+  </div>
+</div>
+
+<section class="about" id="about" aria-labelledby="about-h">
+  <div>
+    <h2 id="about-h">Harrison Lee</h2>
+    <p>로봇과 AI를 만듭니다.</p>
+  </div>
+  <div class="skills">
+    <h3>실무 활용 가능</h3>
+    <p>Python, OpenCV, NumPy, 라즈베리 파이, Autodesk Fusion, 3D 프린팅</p>
+    <h3>프로젝트 경험</h3>
+    <p>PyTorch, JavaScript, HTML과 CSS, 리눅스 셸, 레이저 커팅</p>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">연락처</h2>
+  <p class="mail"><a href="mailto:harrison.lee.hsu@gmail.com">harrison.lee.hsu@gmail.com</a></p>
+  <p class="contact-cta">
+    <button class="btn btn-ink" type="button" id="copy" data-mail="harrison.lee.hsu@gmail.com">메일 주소 복사</button>
+    <a class="btn btn-line" href="https://github.com/HSU-LEE">GitHub</a>
+    <a class="btn btn-line" href="https://makerworld.com/ko/@HSU_LEE">MakerWorld</a>
+  </p>
+  <p id="copy-say" role="status"></p>
+</section>
+
+</main>
+</body>
+</html>
