@@ -16,6 +16,7 @@
 <link rel="preload" href="assets/fonts/suit-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/main.js"></script>
+<noscript><style>.play, #copy { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -33,14 +34,13 @@
 <main id="main">
 
 <section class="cover" id="top">
-  <h1 class="cover-title"><span>AI autonomous </span><span>driving car </span><span>project</span></h1>
-  <div class="cover-stage"><img src="assets/img/car-cover.webp" width="1730" height="1790" alt="레고 부품 위에 연두색 판을 쌓고 카메라와 라즈베리 파이를 얹은 자율주행 자동차" fetchpriority="high"></div>
+  <h1 class="cover-title" lang="en"><span>AI autonomous </span><span>driving car </span><span>project</span></h1>
+  <div class="cover-stage"><img src="assets/img/car-cover.webp" width="1730" height="1790" alt="빨간 바닥판 위에 연두색 판을 층층이 쌓고 카메라와 라즈베리 파이를 얹은 자율주행 자동차" fetchpriority="high"></div>
   <div class="cover-copy">
-    <p class="cover-line">카메라 하나로 달리는 자율주행 자동차</p>
-    <p class="cover-who">로봇과 AI를 만드는 Harrison Lee의 개인 프로젝트</p>
+    <p class="cover-line">카메라로 차선을 보고 달리는 자율주행 자동차</p>
+    <p class="cover-who">Harrison Lee의 개인 프로젝트</p>
     <p class="cover-cta">
       <a class="btn btn-ink" href="#story">제작 과정 보기</a>
-      <a class="btn btn-line" href="mailto:harrison.lee.hsu@gmail.com">메일 보내기</a>
     </p>
   </div>
 </section>
@@ -56,9 +56,9 @@
   </figure>
   <dl class="facts">
     <div><dt>목표</dt><dd>국제로봇올림피아드 자율주행 규정에 맞는 차</dd></div>
-    <div><dt>맡은 일</dt><dd>차체 설계와 조립, 주행 프로그램, 시뮬레이터, AI 훈련, 트랙 시험</dd></div>
+    <div><dt>한 일</dt><dd>차체 설계와 조립, 주행 프로그램, 시뮬레이터, AI 학습, 트랙 시험</dd></div>
     <div><dt>기간</dt><dd>2026년 11월부터 진행 중</dd></div>
-    <div><dt>결과</dt><dd>2026 국제로봇올림피아드 한국 대회 은상, 자율주행 시니어 부문</dd></div>
+    <div><dt>결과</dt><dd>2026 국제로봇올림피아드 한국 대회 자율주행 시니어 부문 은상</dd></div>
   </dl>
 </section>
 
@@ -72,8 +72,8 @@
   <article class="chapter split">
     <div class="prose">
       <h2><time datetime="2026-11-02">11월 2일</time>차체 만들기</h2>
-      <p>카메라, 컴퓨터, 배터리, 모터를 작은 차 한 대에 모두 실어야 해서 판을 여러 층으로 쌓았습니다. Autodesk Fusion으로 그린 판을 3D 프린터와 레이저 커터로 만들고 레고 부품과 조립했습니다.</p>
-      <p>12월 11일에 손잡이와 앞바퀴 테를 더한 3.2 버전으로 바꿨습니다. 사진이 지금 쓰는 3.2 버전입니다.</p>
+      <p>카메라, 컴퓨터, 배터리, 모터를 작은 차 한 대에 모두 실어야 해서 판을 여러 층으로 쌓았습니다. Autodesk Fusion으로 그린 판을 3D 프린터와 레이저 커터로 만들고 레고 부품과 조립했습니다.</p>
+      <p>11월에 손잡이와 앞바퀴에 끼우는 테를 더해 3.2 버전으로 고쳤습니다. 사진 속 차가 3.2 버전입니다.</p>
     </div>
       <div class="parts">
         <img src="assets/img/car.webp" width="1420" height="1512" alt="완성한 자동차 옆모습. 부품마다 이름표가 붙어 있습니다." loading="lazy">
@@ -90,8 +90,8 @@
 
   <article class="chapter">
     <div class="prose">
-      <h2><time datetime="2026-11">11월</time>차선 읽기</h2>
-      <p>카메라 화면에서 차선만 골라내는 작업입니다. 벽 아래의 검은 띠나 바닥에 비친 조명을 차선으로 잘못 읽는 일이 있었습니다. 그런 장면을 모아 하나씩 고쳤습니다.</p>
+      <h2><time datetime="2026-11">11월부터 12월까지</time>차선 읽기</h2>
+      <p>카메라 화면에서 차선만 골라내는 작업입니다. 벽 아래의 검은 띠나 바닥에 비친 조명을 차선으로 잘못 읽는 일이 있었습니다. 그런 장면을 모아 원인을 하나씩 찾아 고쳤습니다.</p>
     </div>
     <div class="two">
       <figure>
@@ -109,17 +109,17 @@
     <div class="prose">
       <h2><time datetime="2026-11-04">11월 4일</time>신호등과 사람 앞에서 멈추기</h2>
       <p>빨간불이면 초록불이 될 때까지, 레고 사람이 있으면 치울 때까지 기다리게 했습니다.</p>
-      <p>연습 중에 파란 보관함을 레고 사람으로 보고 멈추는 문제가 있었습니다. 확인 단계를 하나 더 넣은 뒤 보관함이 찍힌 48곳을 다시 검사했고, 잘못 본 곳이 20곳에서 0곳이 됐습니다.</p>
+      <p>12월에는 파란 보관함을 레고 사람으로 잘못 보고 멈추는 문제가 있었습니다. 확인 단계를 하나 더 넣고 보관함이 찍힌 48곳을 다시 검사했습니다. 전에는 20곳을 사람으로 봤는데, 고친 뒤에는 한 곳도 없었습니다.</p>
     </div>
     <figure>
-      <img class="shot" src="assets/img/see-figure.webp" width="698" height="340" loading="lazy" alt="차의 카메라가 본 방바닥 코스. 가운데에 파란 레고 사람이 서 있고 왼쪽 위에 파란 부품이 담긴 보관함이 있습니다.">
+      <img class="shot" src="assets/img/see-figure.webp" width="698" height="338" loading="lazy" alt="차의 카메라가 본 방바닥 코스. 가운데에 파란 레고 사람이 서 있고 왼쪽 위에 파란 부품이 담긴 보관함이 있습니다.">
       <figcaption>가운데가 레고 사람, 왼쪽 위가 보관함입니다. 화면에 있던 표시는 지웠습니다.</figcaption>
     </figure>
   </article>
 
   <article class="chapter split">
     <div class="prose">
-      <h2><time datetime="2026-11-16">11월 16일부터 30일</time>노트북 없이 출발하기</h2>
+      <h2><time datetime="2026-11-16">11월 16일부터 30일까지</time>노트북 없이 출발하기</h2>
       <p>대회에서는 차에 실린 장치만으로 달려야 합니다. 버튼을 누르면 준비를 마치고 출발하도록 만들었습니다.</p>
       <p>프로그램이 갑자기 꺼지면 차가 계속 달리는 문제도 있어서, 그때 모터를 끄는 안전장치를 넣었습니다.</p>
     </div>
@@ -135,8 +135,8 @@
   <article class="chapter split">
     <div class="prose">
       <h2><time datetime="2026-12-10">12월 10일</time>교차로 회전 연습</h2>
-      <p>처음 만든 회전은 출발 위치나 속도가 조금만 달라져도 실패했습니다. 시뮬레이터를 만들어 AI에 회전을 훈련시켰습니다.</p>
-      <p>훈련에 쓰지 않은 회전 432번 중 94.4%를 성공했습니다. 시뮬레이터 결과이고 실제 차의 성공률은 아닙니다.</p>
+      <p>처음 만든 회전은 출발 위치나 속도가 조금만 달라져도 실패했습니다. 그래서 시뮬레이터에서 AI에게 회전을 학습시켰습니다.</p>
+      <p>학습에 쓰지 않은 조건에서 432번 돌려 보니 408번(94.4%) 성공했습니다. 시뮬레이터에서 나온 결과이며 실제 차의 성공률은 아닙니다.</p>
     </div>
     <figure>
       <div class="player">
@@ -147,31 +147,28 @@
     </figure>
   </article>
 
-  <article class="chapter" id="problems">
+  <article class="chapter split" id="problems">
     <div class="prose">
-      <h2><time datetime="2026-12-14">12월 14일부터 16일</time>트랙에서 생긴 문제</h2>
+      <h2><time datetime="2026-12-14">12월 14일부터 16일까지</time>트랙에서 생긴 문제</h2>
       <p>실제 트랙에서는 시뮬레이터에 없던 문제가 나왔습니다. 주행을 녹화해 두고 원인을 찾았습니다.</p>
-    </div>
-    <div class="three">
-      <img class="shot" src="assets/img/track-1.webp" width="510" height="340" loading="lazy" alt="차가 트랙 안쪽 길로 들어서는 장면">
-      <img class="shot" src="assets/img/track-2.webp" width="510" height="340" loading="lazy" alt="차가 횡단보도를 지나며 방향을 트는 장면">
-      <img class="shot" src="assets/img/track-3.webp" width="510" height="340" loading="lazy" alt="차가 방향을 돌려 다시 안쪽 길을 달리는 장면">
-    </div>
-    <div class="prose">
       <h3>초록불에 출발하지 않음</h3>
-      <p>신호등 옆의 주황색 레고 상자를 빨간불로 읽어 15초를 서 있었습니다. 신호를 판단하는 기준을 바꾸고, 같은 녹화로 다시 계산해 바로 초록불로 읽는 것을 확인했습니다.</p>
+      <p>신호등 옆의 주황색 레고 상자를 빨간불로 잘못 읽어, 초록불을 세 번 놓치고 15초 동안 서 있었습니다. 판단 기준을 고친 뒤 같은 녹화로 확인하니 초록불을 바로 알아봤습니다.</p>
       <h3>녹화를 끄면 교차로에서 늦게 멈춤</h3>
-      <p>할 일이 줄면 컴퓨터가 속도를 낮춰서 판단도 늦어졌습니다. 최고 속도로 고정했더니 전압이 떨어져 컴퓨터가 꺼졌습니다. 설정을 되돌리고 항상 녹화하며 달리게 했습니다.</p>
+      <p>녹화를 끄면 할 일이 줄어 컴퓨터가 스스로 처리 속도를 낮췄고, 그만큼 판단도 늦어졌습니다. 컴퓨터를 최고 속도로 고정했더니 이번에는 전압이 떨어져 컴퓨터가 꺼졌습니다. 이 설정은 되돌리고, 녹화를 켠 채로 달리게 했습니다.</p>
       <h3>새 차선을 지나쳐 회전함</h3>
-      <p>이미 다 돌았는데도 더 돌아서 차선을 9cm쯤 넘었습니다. 회전을 끝내는 기준을 고치고 녹화로 다시 계산해 확인했습니다.</p>
+      <p>새 차선에 들어선 뒤에도 회전을 멈추지 않아 차선을 9cm쯤 넘었습니다. 회전을 끝내는 기준을 고치고 지난 녹화로 확인했습니다.</p>
     </div>
+    <figure>
+      <img class="shot" src="assets/img/track.webp" width="1280" height="720" loading="lazy" alt="검은 바닥에 흰 차선과 횡단보도가 있는 트랙. 차가 교차로를 지나고 있습니다.">
+      <figcaption>시험에 쓴 트랙</figcaption>
+    </figure>
   </article>
 
   <article class="chapter" id="learned">
     <div class="prose">
       <h2>배운 점</h2>
-      <p>한 곳을 고치면 다른 곳이 나빠질 수 있습니다. 그래서 코드를 바꿀 때마다 지난 주행 녹화를 새 코드로 다시 계산해 비교합니다. 차선 읽기를 고친 것 중 세 가지는 다음 날 되돌렸습니다.</p>
-      <p>시뮬레이터에서 성공해도 실제 트랙에서 다시 확인해야 한다는 것도 배웠습니다. 짧은 간격으로 이어지는 회전은 아직 고치는 중입니다.</p>
+      <p>한 곳을 고치면 다른 곳이 나빠질 수 있어서, 지난 주행 녹화로 고치기 전과 후를 비교합니다. 12월 15일에 고친 차선 읽기 가운데 세 가지는 시뮬레이터에서만 확인한 것이어서 다음 날 되돌렸습니다.</p>
+      <p>시뮬레이터에서 성공해도 실제 트랙에서 다시 확인해야 합니다. 짧은 간격으로 이어지는 회전은 아직 고치는 중입니다.</p>
     </div>
   </article>
 
@@ -182,13 +179,12 @@
   <div>
     <h2 id="about-h">Harrison Lee</h2>
     <p>로봇과 AI를 만듭니다.</p>
-    <p class="award"><b>2026 국제로봇올림피아드 한국 대회 은상</b><br>자율주행 시니어 부문, 대구</p>
   </div>
   <div class="skills">
     <h3>실무 활용 가능</h3>
-    <p>Python, OpenCV, NumPy, 라즈베리 파이, Autodesk Fusion, 3D 프린팅</p>
+    <p>Python, OpenCV, NumPy, 라즈베리 파이, Autodesk Fusion, 3D 프린팅</p>
     <h3>프로젝트 경험</h3>
-    <p>PyTorch, JavaScript, HTML과 CSS, 리눅스 셸, 레이저 커팅</p>
+    <p>PyTorch, JavaScript, HTML과 CSS, 리눅스 셸, 레이저 커팅</p>
   </div>
 </section>
 
