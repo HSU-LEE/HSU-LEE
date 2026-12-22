@@ -126,7 +126,7 @@ figcaption, .note { margin-top: 12px; max-width: 44rem; font-size: .9375rem; lin
 #copy-say { min-height: 1.8em; margin-top: 14px; font-weight: 700; }
 
 @media (min-width: 900px) {
-  .facts { grid-template-columns: 5fr 5fr 3fr; gap: clamp(28px, 4vw, 64px); }
+  .facts { grid-template-columns: 4fr 5fr 3fr 5fr; gap: clamp(24px, 3vw, 48px); }
   .two { grid-template-columns: 1fr 1fr; }
   .about { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
 }
