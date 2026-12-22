@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 24px); -we
 body { margin: 0; background: var(--floor); color: var(--ink); font: 500 1.125rem/1.8 var(--text); word-break: keep-all; overflow-wrap: break-word; }
 h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-img, video, canvas, svg { display: block; max-width: 100%; }
+img, video, svg { display: block; max-width: 100%; }
 img, video { height: auto; }
 a { color: inherit; }
 h2 { font-size: clamp(1.85rem, 3.5vw, 3rem); font-weight: 800; line-height: 1.28; letter-spacing: -.035em; text-wrap: balance; }
@@ -36,7 +36,7 @@ h3 { font-size: 1.3125rem; font-weight: 800; line-height: 1.4; letter-spacing: -
 .btn-small:hover { background: var(--ink); color: var(--light); }
 
 /* bar */
-.bar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 32px; background: var(--floor); opacity: .999; /* not a solid cover: Chromium otherwise clips the canvas below it */ }
+.bar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; gap: 32px; background: var(--floor); }
 .bar a { text-decoration: none; }
 .bar-name { font-weight: 800; font-size: 1.125rem; margin-right: auto; padding: 10px 0; }
 .bar nav { display: flex; gap: 6px; }
@@ -47,11 +47,7 @@ h3 { font-size: 1.3125rem; font-weight: 800; line-height: 1.4; letter-spacing: -
 .cover { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
 .cover-title { position: absolute; left: var(--edge); top: calc(var(--bar) + 2.4vh); margin-left: -.03em; font: 400 min(9.6vw, 17.6vh)/.96 var(--head); letter-spacing: -.025em; white-space: nowrap; }
 .cover-title span { display: block; }
-.cover-stage { position: absolute; inset: 0; }
-.cover-car { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.cover-still { position: absolute; left: 73.5%; top: 57%; height: 76%; width: auto; max-width: none; transform: translate(-50%, -50%); }
-.is-3d .cover-car { opacity: 1; }
-.is-3d .cover-still { visibility: hidden; }
+.cover-stage img { position: absolute; left: 73.8%; top: 58.5%; width: min(max(89vh, 552px), 61vw); max-width: none; transform: translate(-50.9%, -45.8%); }
 .cover-copy { position: absolute; left: var(--edge); bottom: clamp(28px, 6vh, 64px); max-width: 25rem; }
 .cover-line { max-width: 11.5em; font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 800; line-height: 1.28; letter-spacing: -.03em; text-wrap: balance; }
 .cover-who { margin-top: 12px; line-height: 1.55; text-wrap: balance; }
@@ -137,20 +133,22 @@ figcaption, .note { margin-top: 12px; max-width: 44rem; font-size: .9375rem; lin
   body { font-size: 1.0625rem; }
   .bar { gap: 12px; }
   .bar nav { display: none; }
-  .cover-title { top: calc(var(--bar) + 1.6vh); font-size: 11.2vw; }
-  .cover-still { left: 56%; top: 41%; height: auto; width: min(66%, 38vh); }
-  .cover-copy { right: var(--edge); bottom: 24px; }
+  .cover { display: flex; flex-direction: column; padding: calc(var(--bar) + 1.6vh) var(--edge) 24px; }
+  .cover-title, .cover-copy { position: relative; inset: auto; max-width: none; }
+  .cover-title { font-size: 11.2vw; }
+  .cover-stage { position: relative; flex: 1; min-height: 0; margin: 8px 0 -20px; }
+  .cover-stage img { inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none; }
   .cover-cta .btn { flex: 1 1 auto; padding-inline: 18px; }
   /* no lane on phones */
   .story { display: block; }
   .lane, .chapter::before { display: none; }
-          .three { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: 1fr 1fr; }
   .three img:first-child { grid-column: 1 / -1; }
-    .parts li b { font-size: .875rem; }
+  .parts li b { font-size: .875rem; }
   .parts li::after { height: 2px; width: calc(var(--w) - 4px); }
   .parts .l::after { left: calc(100% + 4px); }
   .parts .r::after { right: calc(100% + 4px); }
-  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
