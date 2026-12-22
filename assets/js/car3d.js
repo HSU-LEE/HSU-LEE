@@ -1,7 +1,7 @@
 // The cover car: one photo turned into geometry.
 // A depth map gives every photo pixel its distance, so the picture becomes a surface that can be turned.
 // Parts hidden in the photo (behind the cables, the wheels) come from a second, filled-in layer.
-const M = {"x0": 490, "y0": 40, "w": 1420, "h": 1512, "step": 4, "gw": 356, "gh": 379, "f": 1650, "cx": 1106, "cy": 829.5, "t": 0.64342, "up": [-0.0033, -0.90543, -0.42447], "fwd": [-0.81077, 0.25089, -0.52887], "right": [-0.58535, -0.34241, 0.73493], "origin": [-0.18601, 0.23512, 0.77995], "shadow": [-0.4, 0.4, -0.7, 0.3], "mat": [-0.31, 0.31, -0.92, 0.14]};
+const M = {"x0": 490, "y0": 40, "w": 1420, "h": 1512, "step": 4, "gw": 356, "gh": 379, "f": 1650, "cx": 1106, "cy": 829.5, "t": 0.64342, "up": [-0.0033, -0.90543, -0.42447], "fwd": [-0.81077, 0.25089, -0.52887], "right": [-0.58535, -0.34241, 0.73493], "origin": [-0.18601, 0.23512, 0.77995], "shadow": [-0.4, 0.4, -0.7, 0.3]};
 
 const VS_CAR = `#version 300 es
 in vec3 a; uniform vec4 uOrg, uIn; uniform vec3 uUp, uFwd, uRt, uO; uniform float uMir, uDrive; uniform mat4 uV; uniform vec4 uP, uS;
@@ -25,21 +25,16 @@ void main(){ vec3 c = (uV * vec4(a.x, a.y + uDrive, a.z, 1.)).xyz; vT = t; vW = 
   vec2 s = uP.z * (uIn.z * c.xy / c.z + uIn.xy - uP.xy) + uS.xy;
   gl_Position = vec4((s.x/uS.z*2.-1.)*c.z, (1.-s.y/uS.w*2.)*c.z, (c.z-.8)*1.0, c.z); }`;
 const FS_PLANE = `#version 300 es
-precision highp float; in vec3 vT; in vec3 vW; uniform sampler2D uT; uniform int uK; out vec4 o;
-void main(){
-  if (uK == 0) { vec3 c = texture(uT, vT.xy).rgb; o = vec4(c, 1.); }                    // mat
-  else if (uK == 1) { float s = texture(uT, vT.xy).r; o = vec4(0., 0., .01, s); }      // car shadow
-  else if (uK == 2) { o = vec4(mix(vec3(.02,.03,.06), vec3(.10,.11,.14), vT.x), 1.); } // mat edge
-  else { vec2 q = abs(vT.xy * 2. - 1.); float d = length(max(q - .62, 0.)) / .38; float s = 1. - smoothstep(0., 1., d); s *= .34; o = vec4(vec3(.05, .07, .09) * s, s); } // shadow on the page
-}`;
+precision highp float; in vec3 vT; in vec3 vW; uniform sampler2D uT; out vec4 o;
+void main(){ float s = texture(uT, vT.xy).r * .42; o = vec4(vec3(.1, .12, .14) * s, s); }`; // shadow on the ground
 
 export async function createCar(canvas, { onReady } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) throw new Error('WebGL2 is not available');
   const base = new URL('../img/', import.meta.url);
   const picture = async (n) => { const i = new Image(); i.src = new URL(n, base); await i.decode(); return i; };
-  const [front, back, mat, shade, bin] = await Promise.all([
-    picture('car-front.webp'), picture('car-back.webp'), picture('track-mat.webp'), picture('car-shadow.webp'),
+  const [front, back, shade, bin] = await Promise.all([
+    picture('car-front.webp'), picture('car-back.webp'), picture('car-shadow.webp'),
     fetch(new URL('car-depth.bin', base)).then((r) => { if (!r.ok) throw new Error('depth ' + r.status); return r.arrayBuffer(); }),
   ]);
   const raw = new Uint16Array(bin);
@@ -67,7 +62,7 @@ export async function createCar(canvas, { onReady } = {}) {
     if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     return t;
   };
-  const T = { front: texture(front), back: texture(back), mat: texture(mat), shade: texture(shade) };
+  const T = { front: texture(front), back: texture(back), shade: texture(shade) };
 
   // Grid -> triangles. Where depth jumps, the cell stays whole at the nearer depth, so edges keep the photo's outline.
   const mesh = (off, W, H, step, jump) => {
@@ -100,9 +95,7 @@ export async function createCar(canvas, { onReady } = {}) {
     return { vao, n: pts.length };
   };
   const quad = ([x0, x1, y0, y1], z) => strip([[x0, y1, z, 0, 0, 0], [x1, y1, z, 1, 0, 0], [x0, y0, z, 0, 1, 0], [x1, y0, z, 1, 1, 0]]);
-  const [mx0, mx1, my0, my1] = M.mat, th = .045;
-  const matTop = quad(M.mat, 0), shadow = quad(M.shadow, .001), below = quad([mx0 - .22, mx1 + .22, my0 - .22, my1 + .22], -.24);
-  const edge = strip([[mx0, my1], [mx1, my1], [mx1, my0], [mx0, my0], [mx0, my1]].flatMap(([x, y]) => [[x, y, 0, 1, 0, 0], [x, y, -th, 0, 0, 0]]));
+  const shadow = quad(M.shadow, 0);
 
   // Camera of the photo, in track coordinates: x right of the car, y ahead of it, z up.
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -133,15 +126,13 @@ export async function createCar(canvas, { onReady } = {}) {
       gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.uV, false, V);
       gl.uniform4f(P.u.uP, 1180, 860, zoom, 0); gl.uniform4f(P.u.uS, x, y, w, h); gl.uniform4f(P.u.uIn, M.cx, M.cy, M.f, 0);
     };
-    const plane = (g, k, tex, d = 0) => { gl.uniform1i(planeP.u.uK, k); gl.uniform1f(planeP.u.uDrive, d); if (tex) gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, g.n); };
+    const plane = (g, tex, d) => { gl.uniform1f(planeP.u.uDrive, d); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, g.n); };
     const car = (g, tex, mir) => { gl.uniform1f(carP.u.uMir, mir); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(g.vao); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_INT, 0); };
     const carSetup = () => {
       setup(carP); gl.uniform4f(carP.u.uOrg, M.x0, M.y0, M.w, M.h); gl.uniform3fv(carP.u.uUp, M.up); gl.uniform3fv(carP.u.uFwd, M.fwd);
       gl.uniform3fv(carP.u.uRt, M.right); gl.uniform3fv(carP.u.uO, M.origin); gl.uniform1f(carP.u.uDrive, drive);
     };
-    gl.disable(gl.DEPTH_TEST); setup(planeP); plane(below, 3);
-    gl.enable(gl.DEPTH_TEST); plane(edge, 2); plane(matTop, 0, T.mat);
-    gl.depthMask(false); plane(shadow, 1, T.shade, drive); gl.depthMask(true);
+    gl.disable(gl.DEPTH_TEST); setup(planeP); plane(shadow, T.shade, drive); gl.enable(gl.DEPTH_TEST);
     carSetup(); car(carBack, T.back, 1); car(carFront, T.front, 1);
   };
   onReady?.();

@@ -14,10 +14,10 @@ async function cover() {
   const place = () => {
     const w = root.clientWidth, h = root.clientHeight;
     if (w > 700) return { x: w * .738, y: h * .585, scale: Math.min(h * .78 / 1512, w * .5 / 1420) };
-    // On a phone the car and its mat fit between the title and the words below.
+    // On a phone the car fits between the title and the words below.
     const top = title.offsetTop + title.offsetHeight, end = copy.offsetTop - 14;
-    const scale = Math.min(w * .68 / 1420, (end - top + 34) / 2160);
-    return { x: w * .585, y: end - 1342 * scale, scale };
+    const scale = Math.min(w * .84 / 1420, (end - top + 30) / 1560);
+    return { x: w * .52, y: end - 720 * scale, scale };
   };
   let at = place();
   const aim = { yaw: 0, pitch: 0 }, now = { yaw: 0, pitch: 0 };
